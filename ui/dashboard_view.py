@@ -2,7 +2,7 @@ import streamlit as st
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
-from ui.components import render_header, render_kpi, get_priority_badge
+from ui.components import render_header, render_kpi, get_priority_badge, format_money
 from services.inventory_service import InventoryService
 from services.sales_service import SalesService
 from services.alert_service import AlertService
@@ -27,7 +27,7 @@ def render_dashboard_view():
     with c2:
         render_kpi("Total Stock", f"{kpis['total_units']:,}", "Units on hand", "#10b981")
     with c3:
-        render_kpi("Inventory Value", f"INR {kpis['total_valuation']:,.0f}", "At cost valuation", "#6366f1")
+        render_kpi("Inventory Value", format_money(kpis['total_valuation'], decimals=0), "At cost valuation", "#6366f1")
     with c4:
         render_kpi("Low-Stock Alerts", str(kpis["low_stock_count"]), "Requires reordering", "#ef4444")
     with c5:
@@ -139,7 +139,7 @@ def render_dashboard_view():
                         {badge}
                     </div>
                     <div style="font-size:0.85rem; color:#475569; margin-top:4px;">
-                        Proposed Restock: <strong>{rec['recommended_quantity']} units</strong> (Est. Cost: INR {rec['estimated_cost']:,.2f})
+                        Proposed Restock: <strong>{rec['recommended_quantity']} units</strong> (Est. Cost: {format_money(rec['estimated_cost'])})
                         <br><em>Supplier: {rec['supplier']} | Lead Time: {rec['lead_time']} days</em>
                     </div>
                 </div>

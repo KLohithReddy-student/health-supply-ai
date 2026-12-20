@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from ui.components import render_header, get_priority_badge
+from ui.components import render_header, get_priority_badge, get_currency, format_money
 from services.inventory_service import InventoryService
 from services.restock_service import RestockService
 from agents.orchestrator import orchestrator
@@ -47,7 +47,7 @@ def render_restock_view():
     with m1:
         st.metric("Total Restock Units Needed", f"{tot_rec_units:,} units")
     with m2:
-        st.metric("Estimated Procurement Cost", f"INR {tot_est_spend:,.2f}")
+        st.metric("Estimated Procurement Cost", format_money(tot_est_spend))
     with m3:
         st.metric("Critical Stockout Risks", f"{crit_count} SKUs")
     with m4:
@@ -78,7 +78,7 @@ def render_restock_view():
             "7d Forecast": r["predicted_demand"],
             "Safety Buffer": r["safety_stock"],
             "Recommended Restock": f"⚡ {r['recommended_quantity']} units" if r["recommended_quantity"] > 0 else "0 (Adequate)",
-            "Est. Cost (INR)": f"{r['estimated_cost']:,.2f}",
+            f"Est. Cost ({get_currency()})": f"{r['estimated_cost']:,.2f}",
             "Priority": r["priority"],
             "Formula / Reason": r["reason"]
         })

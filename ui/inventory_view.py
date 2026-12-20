@@ -1,7 +1,7 @@
 from datetime import date, timedelta
 import streamlit as st
 import pandas as pd
-from ui.components import render_header, render_kpi, get_priority_badge
+from ui.components import render_header, render_kpi, get_priority_badge, get_currency
 from services.inventory_service import InventoryService
 
 
@@ -44,7 +44,7 @@ def render_inventory_view():
                 new_stock = st.number_input("Initial Current Stock*", min_value=0, value=50, step=5)
                 new_reorder = st.number_input("Reorder Level Threshold*", min_value=1, value=30, step=5)
             with ac2:
-                new_price = st.number_input("Unit Price (INR)*", min_value=0.5, value=45.0, step=5.0)
+                new_price = st.number_input(f"Unit Price ({get_currency()})*", min_value=0.5, value=45.0, step=5.0)
                 new_expiry = st.date_input("Expiry Date*", min_value=date.today(), value=date.today() + timedelta(days=365))
                 new_supplier = st.text_input("Distributor / Supplier", value="Apex Pharma Distributors")
                 new_lead = st.number_input("Supplier Lead Time (Days)", min_value=1, max_value=30, value=3)
@@ -84,7 +84,7 @@ def render_inventory_view():
                 with qc2:
                     adj_reorder = st.number_input("Reorder Level", min_value=1, value=sel_med_data["reorder_level"], step=5)
                 with qc3:
-                    adj_price = st.number_input("Unit Price (INR)", min_value=1.0, value=float(sel_med_data["unit_price"]), step=1.0)
+                    adj_price = st.number_input(f"Unit Price ({get_currency()})", min_value=1.0, value=float(sel_med_data["unit_price"]), step=1.0)
 
                 if st.button("Save Changes to Medicine", use_container_width=True):
                     InventoryService.update_medicine(
@@ -119,7 +119,7 @@ def render_inventory_view():
                 "Category": m["category"],
                 "Current Stock": m["current_stock"],
                 "Reorder Level": m["reorder_level"],
-                "Unit Price (INR)": f"{m['unit_price']:.2f}",
+                f"Unit Price ({get_currency()})": f"{m['unit_price']:.2f}",
                 "Inventory Value": f"{m['current_stock'] * m['unit_price']:.2f}",
                 "Lead Time": f"{m['lead_time']} days",
                 "Expiry Status": expiry_badge,

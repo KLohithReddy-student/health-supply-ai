@@ -1,5 +1,5 @@
 import streamlit as st
-from ui.components import render_header, render_agent_activity_box, get_priority_badge
+from ui.components import render_header, render_agent_activity_box, get_priority_badge, format_money
 from services.inventory_service import InventoryService
 from services.restock_service import RestockService
 from agents.orchestrator import orchestrator
@@ -97,7 +97,7 @@ def render_agent_activity_view():
                 <div style="background:#fffbeb; border:1px solid #fef3c7; border-left:4px solid #f59e0b; border-radius:8px; padding:14px;">
                     <h5 style="margin:0 0 6px 0; color:#b45309;">⚠️ Awaiting Pharmacist Decision</h5>
                     <p style="margin:0 0 6px 0; font-size:0.88rem;"><strong>Proposed Order:</strong> {prop.get('proposed_units')} units</p>
-                    <p style="margin:0 0 6px 0; font-size:0.88rem;"><strong>Estimated Value:</strong> INR {prop.get('estimated_cost', 0):,.2f}</p>
+                    <p style="margin:0 0 6px 0; font-size:0.88rem;"><strong>Estimated Value:</strong> {format_money(prop.get('estimated_cost', 0))}</p>
                     <p style="margin:0 0 10px 0; font-size:0.88rem;"><strong>Supplier:</strong> {prop.get('supplier')}</p>
                 </div>
                 """, unsafe_allow_html=True)

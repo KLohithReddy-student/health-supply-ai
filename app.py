@@ -1,5 +1,8 @@
 import streamlit as st
-from config import APP_TITLE, APP_SUBTITLE, ACADEMIC_BATCH, DB_TYPE, SQLITE_PATH
+from config import (
+    APP_TITLE, APP_SUBTITLE, ACADEMIC_BATCH, DB_TYPE, SQLITE_PATH,
+    CURRENCY_OPTIONS, DEFAULT_CURRENCY
+)
 from database.connection import init_db
 from database.models import Medicine
 from database.connection import get_db
@@ -69,6 +72,15 @@ with st.sidebar:
     st.markdown("<p style='font-size:0.75rem; color:#94a3b8; font-weight:600;'>SYSTEM & DATABASE</p>", unsafe_allow_html=True)
     db_badge = "MySQL Connected" if DB_TYPE == "mysql" else "SQLite (Local Auto-Fallback)"
     st.markdown(f"<span style='font-size:0.8rem; color:#38bdf8;'>● {db_badge}</span>", unsafe_allow_html=True)
+
+    if "currency" not in st.session_state:
+        st.session_state["currency"] = DEFAULT_CURRENCY
+    st.selectbox(
+        "Display Currency",
+        CURRENCY_OPTIONS,
+        key="currency",
+        help="Changes the currency label across the dashboard. Set DEFAULT_CURRENCY in .env to change the default."
+    )
 
     with st.expander("⚙️ System Tools"):
         if st.button("🔄 Rescan All Alerts", use_container_width=True):

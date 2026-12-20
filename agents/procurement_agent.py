@@ -3,6 +3,7 @@ from datetime import date, datetime, timedelta
 from database.connection import get_db
 from database.models import RestockingRecommendation
 from agents.state import AgentWorkflowState
+from config import DEFAULT_CURRENCY
 
 logger = logging.getLogger(__name__)
 
@@ -79,7 +80,7 @@ class ProcurementComplianceAgent:
             # User-facing concise activity log
             state.log(
                 self.name,
-                f"Generated PO Proposal: {rec_qty} units (Est. INR {estimated_cost:,.2f}) with {supplier}. Awaiting Pharmacist Approval.",
+                f"Generated PO Proposal: {rec_qty} units (Est. {DEFAULT_CURRENCY} {estimated_cost:,.2f}) with {supplier}. Awaiting Pharmacist Approval.",
                 "warning"
             )
         else:

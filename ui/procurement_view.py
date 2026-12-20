@@ -1,6 +1,6 @@
 import streamlit as st
 import pandas as pd
-from ui.components import render_header, render_kpi, get_priority_badge
+from ui.components import render_header, render_kpi, get_priority_badge, get_currency, format_money
 from services.restock_service import RestockService
 
 
@@ -41,7 +41,7 @@ def render_procurement_view():
                 supplier = rec["supplier"]
                 lead_time = rec["lead_time"]
 
-                with st.expander(f"📦 {med_name} — Proposed Order: {prop_qty} units (INR {est_cost:,.2f})", expanded=True):
+                with st.expander(f"📦 {med_name} — Proposed Order: {prop_qty} units ({format_money(est_cost)})", expanded=True):
                     col_info1, col_info2 = st.columns(2)
                     with col_info1:
                         st.markdown(f"""
@@ -53,8 +53,8 @@ def render_procurement_view():
                     with col_info2:
                         st.markdown(f"""
                         - **Supplier Lead Time:** `{lead_time} days`
-                        - **Unit Price:** `INR {unit_price:.2f}`
-                        - **Estimated Order Cost:** `INR {est_cost:,.2f}`
+                        - **Unit Price:** `{format_money(unit_price)}`
+                        - **Estimated Order Cost:** `{format_money(est_cost)}`
                         - **Priority:** {badge}
                         """, unsafe_allow_html=True)
 
@@ -101,7 +101,7 @@ def render_procurement_view():
                     "Medicine": r["medicine_name"],
                     "Recommended": r["recommended_quantity"],
                     "Approved Qty": r["approved_quantity"] or r["recommended_quantity"],
-                    "Total Value (INR)": f"{r['estimated_cost']:,.2f}",
+                    f"Total Value ({get_currency()})": f"{r['estimated_cost']:,.2f}",
                     "Status": r["status"],
                     "Priority": r["priority"],
                     "Date Proposed": r["recommendation_date"],

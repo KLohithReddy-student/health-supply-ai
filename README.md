@@ -217,7 +217,7 @@ health-supply-ai/
 
 ### Step 1: Clone or Navigate to Project Directory
 ```powershell
-cd "C:\Users\LOHITH REDDY K\.gemini\antigravity\scratch\health-supply-ai"
+cd health-supply-ai
 ```
 
 ### Step 2: Install Dependencies

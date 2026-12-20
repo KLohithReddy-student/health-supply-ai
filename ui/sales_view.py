@@ -3,7 +3,7 @@ import io
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from ui.components import render_header
+from ui.components import render_header, get_currency
 from services.sales_service import SalesService
 from services.inventory_service import InventoryService
 
@@ -121,17 +121,18 @@ def render_sales_view():
     if sales_history:
         sh_df = pd.DataFrame(sales_history)
         sh_df["sale_date"] = pd.to_datetime(sh_df["sale_date"]).dt.strftime("%Y-%m-%d")
+        rev_col = f"Revenue ({get_currency()})"
         sh_df.rename(columns={
             "sales_id": "Sale ID",
             "medicine_name": "Medicine",
             "category": "Category",
             "sale_date": "Date",
             "quantity_sold": "Units Sold",
-            "total_revenue": "Revenue (INR)"
+            "total_revenue": rev_col
         }, inplace=True)
 
         st.dataframe(
-            sh_df[["Sale ID", "Medicine", "Category", "Date", "Units Sold", "Revenue (INR)"]],
+            sh_df[["Sale ID", "Medicine", "Category", "Date", "Units Sold", rev_col]],
             use_container_width=True,
             hide_index=True
         )

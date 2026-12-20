@@ -40,6 +40,12 @@ FEATURE_NAMES_PATH = ML_DIR / "feature_names.json"
 DATA_DIR = BASE_DIR / "data"
 SYNTHETIC_DATA_PATH = DATA_DIR / "synthetic_pharmacy_sales.csv"
 
+# Currency Configuration (selectable in UI sidebar: INR, USD, EUR, GBP)
+CURRENCY_OPTIONS = ("USD", "INR", "EUR", "GBP")
+DEFAULT_CURRENCY = os.getenv("DEFAULT_CURRENCY", "INR").upper()
+if DEFAULT_CURRENCY not in CURRENCY_OPTIONS:
+    DEFAULT_CURRENCY = "INR"
+
 # App Metadata
 APP_TITLE = "Health Supply AI"
 APP_SUBTITLE = "Medicine Demand Prediction & Smart Restocking"

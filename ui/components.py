@@ -162,3 +162,15 @@ def render_agent_activity_box(log_dict: dict):
         <div style="margin-top:4px; color:#1e293b;">{log_dict.get('action', '')}</div>
     </div>
     """, unsafe_allow_html=True)
+
+
+def get_currency() -> str:
+    """Returns the active display currency code selected in the sidebar."""
+    from config import DEFAULT_CURRENCY, CURRENCY_OPTIONS
+    cur = st.session_state.get("currency", DEFAULT_CURRENCY)
+    return cur if cur in CURRENCY_OPTIONS else DEFAULT_CURRENCY
+
+
+def format_money(amount: float, decimals: int = 2) -> str:
+    """Formats a monetary value using the currently selected currency code."""
+    return f"{get_currency()} {amount:,.{decimals}f}"
