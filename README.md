@@ -5,6 +5,11 @@
 [![ML-Scikit--Learn](https://img.shields.io/badge/ML-Scikit--Learn-F7931E.svg)](https://scikit-learn.org/)
 [![Database-SQLAlchemy%20%7C%20MySQL](https://img.shields.io/badge/Database-SQLAlchemy%20%7C%20MySQL-4479A1.svg)](https://www.sqlalchemy.org/)
 [![License-Academic](https://img.shields.io/badge/License-Academic%20Project-green.svg)]()
+[![Agensi Skill](https://img.shields.io/badge/Agensi-AI%20Agent%20Skill%20(%243)-2563EB.svg)](https://agensi.io/skills/medicine-demand-forecast-restocking)
+
+> **Run inside your AI Agent (Agensi):**  
+> Available as an approved, security-scanned agent skill — **no API keys required**, works with Claude Code, Codex, Cursor, Gemini CLI & more, with selectable `USD / INR / EUR / GBP` currency and optional drug-label / WHO health & clinical trial data tools.  
+> **[Get Medicine Demand Forecast & Restocking on Agensi ($3 one-time) →](https://agensi.io/skills/medicine-demand-forecast-restocking)**
 
 > **B.Tech Mini-Project (Review-1 Implementation)**  
 > **Institution:** Vardhaman College of Engineering (Autonomous), Hyderabad  
